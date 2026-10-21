@@ -1,0 +1,12 @@
+# Dados da base BETA
+dados/
+*.mat
+*.npy
+*.npz
+*.fif
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
