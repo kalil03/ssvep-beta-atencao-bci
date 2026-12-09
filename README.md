@@ -15,9 +15,9 @@ Os notebooks ficam na pasta `beta/` e devem ser executados em ordem:
 - [01_carregamento_dados.ipynb](beta/01_carregamento_dados.ipynb): leitura dos arquivos `.mat` da base BETA, inspeção dos canais e conversão para `.npz`.
 - [02_pre_processamento.ipynb](beta/02_pre_processamento.ipynb): verificação de ruído de rede, filtragem e separação das épocas (pré-estímulo e estímulo).
 - [03_extracao_caracteristicas.ipynb](beta/03_extracao_caracteristicas.ipynb): cálculo de SNR (banda estreita e larga), CCA, potência dos ritmos (usando [espectro_ritmos.py](beta/espectro_ritmos.py)) e demais medidas espectrais e temporais.
-- [04_selecao_classificacao.ipynb](beta/04_selecao_classificacao.ipynb): seleção de características, voto por CCA e classificação por bloco e por participante.
-- [05_analise_atencao.ipynb](beta/05_analise_atencao.ipynb): correlação entre ritmo beta, razão teta/beta e força da resposta SSVEP antes e durante a luz.
-- [06_classificacao_final.ipynb](beta/06_classificacao_final.ipynb): classificação final das 40 teclas entre participantes com SVM e LDA.
+- [04_selecao_classificacao.ipynb](beta/04_selecao_classificacao.ipynb): visualização (ECDF e ROC AUC) e seleção de características (`VarianceThreshold`, `SelectKBest` e `RFE`).
+- [05_analise_atencao.ipynb](beta/05_analise_atencao.ipynb): análise da relação entre ritmo beta, razão teta/beta e força da resposta SSVEP usando ECDF, ROC AUC e SVM.
+- [06_classificacao_final.ipynb](beta/06_classificacao_final.ipynb): classificação das 40 teclas com SVM RBF e comparação dos normalizadores (`StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` e `RobustScaler`).
 
 ## Como rodar
 
