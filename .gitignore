@@ -4,6 +4,7 @@ dados/
 *.npy
 *.npz
 *.fif
+*.zip
 
 # Python / Jupyter
 __pycache__/
