@@ -12,14 +12,14 @@ Quando uma tecla pisca a uma frequência como 12 Hz, a resposta SSVEP gera picos
 
 ## Notebooks
 
-| Etapa | BETA |
-|---|---|
-| 01 · Carregamento | [Ordem das teclas e escolha dos canais](beta/01_carregamento_dados.ipynb) |
-| 02 · Pré-processamento | [Dica de 0,5 s e primeiros 2 s de luz](beta/02_pre_processamento.ipynb) |
-| 03 · Características | [Resposta posterior e ritmos frontais e centrais](beta/03_extracao_caracteristicas.ipynb) |
-| 04 · Features | [Um vetor de 80 medidas por ensaio](beta/04_features.ipynb) |
-| 05 · Visualização e seleção | [ECDF, ROC AUC, escolha das colunas e análise dos ritmos](beta/05_visualizacao_selecao.ipynb) |
-| 06 · Classificação final | [Normalização, SVM e LDA em participantes reservados](beta/06_classificacao_final.ipynb) |
+| Etapa | O que abrir | O que observar |
+|---|---|---|
+| 01 · Carregamento | [Organização da BETA](beta/01_carregamento_dados.ipynb) | Ordem das teclas, canais, blocos e duração dos ensaios. |
+| 02 · Pré-processamento | [Filtragem e recorte](beta/02_pre_processamento.ipynb) | EEG antes e depois do filtro, dica de 0,5 s e janela de 2 s com luz. |
+| 03 · Visualização | [EEG por estímulo](beta/03_visualizacao.ipynb) | Média dos quatro blocos em Oz e espectro para três teclas de S1. |
+| 04 · Características | [Extração e montagem do vetor](beta/04_features.ipynb) | CCA e SNR por frequência, ritmos frontais e uma linha de 80 medidas por ensaio. |
+| 05 · Visualização e seleção | [Distribuições e escolha das colunas](beta/05_visualizacao_selecao.ipynb) | ECDF, ROC AUC, comparação entre seletores e análise descritiva do ritmo beta. |
+| 06 · Classificação | [Normalização e teste em pessoas novas](beta/06_classificacao_final.ipynb) | SVM, LDA, voto CCA e matriz de confusão nas 21 pessoas reservadas. |
 
 ## O que encontramos
 
@@ -34,7 +34,7 @@ Antes da luz, as duas associações ficaram próximas de zero. Durante a luz, fo
 
 ## Reconhecimento das teclas
 
-Cada participante fez 160 ensaios com 40 teclas possíveis. O vetor do 04 reúne as 40 correlações canônicas (CCA) e os 40 valores de SNR de banda larga. No 05, sorteamos 49 pessoas para desenvolvimento e comparamos cinco seleções nas mesmas cinco partições, com LDA padronizada. O vetor de 80 colunas obteve 69,25% de F1 macro médio, seguido por CCA isolada e RFE (68,72%). A diferença foi pequena frente à variação entre as partições.
+Cada participante fez 160 ensaios com 40 teclas possíveis. O 04 extrai as medidas e reúne as 40 correlações canônicas (CCA) e os 40 valores de SNR de banda larga. No 05, sorteamos 49 pessoas para desenvolvimento e comparamos cinco seleções nas mesmas cinco partições, com LDA padronizada. O vetor de 80 colunas obteve 69,25% de F1 macro médio, seguido por CCA isolada e RFE (68,72%). A diferença foi pequena frente à variação entre as partições.
 
 No 06, a escala robusta teve o maior F1 entre os SVMs nas 49 pessoas. A LDA padronizada obteve o maior F1 entre os classificadores do vetor de 80 medidas. Como referência, a mesma LDA nas 127 colunas originais atingiu 69,76% de F1 no desenvolvimento, 0,51 ponto percentual acima do vetor compacto.
 
@@ -79,31 +79,21 @@ jupyter notebook
 
 ### Quais dados levar para a aula?
 
-Os pacotes de aula incluem este README, os seis notebooks com as saídas salvas, os módulos de ritmos e de seleção e as dependências em `requirements.txt`. O pacote **completo (01–06)** contém os arquivos brutos e as entradas intermediárias dos 70 participantes. Ele permite abrir qualquer caderno e rodar a partir da primeira célula. O pacote **leve (04–06)** contém apenas as entradas para reexecutar os três cadernos finais. Ambos permitem consultar as figuras salvas de todos os cadernos. Os ZIPs de aula são distribuídos separadamente do GitHub.
+Os dois ZIPs locais incluem os seis notebooks com as figuras e saídas, os módulos Python e o arquivo de dependências. O **completo (01–06)** permite refazer tudo a partir dos arquivos brutos. O **leve (04–06)** começa nas épocas já filtradas dos 70 participantes. Ele inclui os intermediários para abrir diretamente o 05 ou o 06.
 
-| Para executar | Entradas esperadas dentro de `beta/dados/` |
-|---|---|
-| 01 · Carregamento | `brutos/S1.mat` até `brutos/S70.mat` |
-| 02 · Pré-processamento | `participantes.csv` e `npz/S1.npz` até `npz/S70.npz` |
-| 03 · Extração | `participantes.csv`, `npz/S1.npz` (frequências) e `epocas/S1.npz` até `epocas/S70.npz` |
-| 04 · Features | `caracteristicas.npz` (gerado no 03) |
-| 05 · Visualização e seleção | `features.npz` (04), `caracteristicas.npz` e `participantes.csv` |
-| 06 · Normalização e classificação | `features.npz` (04), `selecao.npz` (05), `caracteristicas.npz` e `medidas_tutorial.npz` (03) |
+| Para executar | Entradas em `beta/dados/` | O que a etapa produz |
+|---|---|---|
+| 01 | `brutos/S1.mat` até `S70.mat` | `participantes.csv` e um arquivo por pessoa em `npz/`. |
+| 02 | `participantes.csv` e os 70 arquivos de `npz/` | Épocas em `epocas/S1.npz` até `S70.npz` e o exemplo MNE `epocas/S1-epo.fif`. |
+| 03 | `epocas/S1-epo.fif` | Curvas de EEG, espectros e picos por tecla no próprio notebook. |
+| 04 | `participantes.csv`, `npz/S1.npz` (ordem das frequências) e os 70 arquivos `.npz` de `epocas/` | `features.npz`, `caracteristicas.npz` e `medidas_tutorial.npz`. |
+| 05 | `features.npz`, `caracteristicas.npz` e `participantes.csv` | `selecao.npz` com a regra escolhida e os grupos de pessoas. |
+| 06 | `features.npz`, `selecao.npz`, `caracteristicas.npz` e `medidas_tutorial.npz` | Métricas, acertos por participante, previsões e matrizes em `resultados/classificacao_06/`. |
 
 Quem clonar o repositório pode baixar a distribuição BETA de 3–100 Hz e colocar os 70 arquivos diretamente em `beta/dados/brutos/`. Os notebooks geram os intermediários nessa mesma árvore de pastas. [Base BETA](http://bci.med.tsinghua.edu.cn/download.html) · [Artigo de Liu et al.](https://doi.org/10.3389/fnins.2020.00627)
 
-O roteiro de carregamento, pré-processamento, extração e seleção segue os [exemplos da disciplina](https://github.com/bneurd/tutoriais/tree/main/SomeFeatures).
+## Relação com o SomeFeatures
 
-## Correspondência com as aulas
+Seguimos as seis etapas da disciplina. A visualização do professor calcula a média das épocas por condição. No 03, cada condição é uma frequência do teclado BETA. No 04, as 40 correlações canônicas e os 40 valores de SNR de banda larga mantêm a identidade dessas frequências. [Notebooks de referência](https://github.com/bneurd/tutoriais/tree/5e47c2c591e8692dbfcd47207c9da76dc9cbfd50/SomeFeatures)
 
-| SomeFeatures | Onde abrir no projeto | Código e escolhas da BETA |
-|---|---|---|
-| 01 · Carregamento | BETA 01 e 02 | Leitura com `loadmat`, organização dos eixos, `mne.create_info` e `mne.EpochsArray`. Na BETA cada arquivo já separa os 4 blocos e as 40 teclas. |
-| 02 e 03 · Filtragem e visualização | BETA 02 | Comparação no tempo, `epochs.copy().filter(..., method='iir')` de 1 a 30 Hz e `.average()` por estímulo. O processamento posterior para SSVEP usa 6–80 Hz para incluir harmônicos. |
-| 04 · Características | BETA 03 e 04 | As funções `PSD`, `var`, `rms`, `fmd` e `mmdf` vêm do código da aula. FFT no eixo temporal e reorganização por canal produzem 36 colunas de referência. As nove medidas do exercício geram 81 colunas separadas. O 04 organiza as medidas específicas de SSVEP para a classificação. |
-| 05 · Seleção | BETA 05 | ECDF, transformação signed log1p, ROC AUC e separabilidade independente da direção. Comparamos cada tecla com as demais. O projeto também testa RFE, variância e seleção pelo teste F. |
-| 06 · Classificação | BETA 06 | SVM RBF com gamma em escala, divisão 70/30 e as quatro escalas da aula. Sorteamos pessoas inteiras, fixamos a semente e ajustamos cada escala só no treino. |
-
-As diferenças de cálculo entre o exemplo da aula e as definições físicas estão documentadas no 03. A demonstração usa exatamente as quatro funções do professor. A análise complementar produz as medianas espectrais em Hz a partir da soma acumulada. [Versão do SomeFeatures consultada](https://github.com/bneurd/tutoriais/tree/5e47c2c591e8692dbfcd47207c9da76dc9cbfd50/SomeFeatures)
-
-O caderno 06 grava as métricas, as previsões, as matrizes de confusão e os acertos por participante em `beta/dados/resultados/classificacao_06/`. As figuras da apresentação estão incorporadas em Markdown.
+As quatro funções por canal do exemplo da aula e as nove medidas do exercício fornecem dois vetores de referência. O 04 calcula esses vetores separadamente e o 06 verifica o desempenho de cada um com a mesma LDA. O 05 usa ECDF e ROC AUC para visualizar a separação. No 06, a divisão 70/30 reserva participantes inteiros, e a escala é ajustada em cada treino. [Medidas por canal](beta/medidas_por_canal.py) · [Seletores](beta/selecao.py)
